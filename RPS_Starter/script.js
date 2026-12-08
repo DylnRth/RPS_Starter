@@ -24,11 +24,11 @@ let randomNumber = Math.floor(Math.random() * 3)
 let computerChoice
 
 if (randomNumber === 0){
-    computerChoice = 'rock';
+    computerChoice = 'Rock';
     } else if ( randomNumber === 1) {
-        computerChoice = 'paper'
+        computerChoice = 'Paper'
     } else {
-        computerChoice = 'Scissprs'
+        computerChoice = 'Scissors'
     }
     
     console.log("Computers choice: " + computerChoice)
@@ -37,3 +37,15 @@ if (randomNumber === 0){
     document.getElementById('playerImg').src = "images/" + playerChoice + ".svg"
     document.getElementById('computerImg').src = "images/" + computerChoice + ".svg"
 }
+
+//checks round winner
+let endResult = determineTheWinner(playerWins, computerWins)
+
+if (endResult === 'You Win') {
+    computerWins++
+} else if (endResult === 'Computer Win') {
+    computerWins++
+}
+
+document.getElementById('playerScore').textContent = playerWins
+document.getElementById('').textContent = playerWins
