@@ -48,4 +48,4 @@ if (endResult === 'You Win') {
 }
 
 document.getElementById('playerScore').textContent = playerWins
-document.getElementById('').textContent = playerWins
+document.getElementById('computerScore').textContent = playerWins
