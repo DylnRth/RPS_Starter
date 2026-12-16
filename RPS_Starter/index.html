@@ -7,80 +7,119 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
 
-  <nav class="navbar site-nav">
+  <nav class="navbar site-nav py-1">
     <div class="container">
-      <span class="navbar-brand">Rock Paper Scissors</span>
-      <span class="nav-tag">Best of 3</span>
+      <span class="navbar-brand mb-0 h6">Rock Paper Scissors</span>
+      <span class="nav-tag small">Best of 3</span>
     </div>
   </nav>
 
-  <header class="hero text-center">
-    <div class="container">
-      <h1 id="greeting">Welcome, Player!</h1>
-      <p class="lead">First to win 2 rounds takes the series.</p>
+  <main class="container-fluid flex-grow-1 d-flex align-items-center py-2 px-4">
+    <div class="row align-items-center justify-content-center g-4 w-100 m-0">
+
+      <!-- Left Column: Rules Diagram -->
+      <div class="col-12 col-lg-3 d-flex justify-content-center">
+        <div class="rules-panel text-center">
+          <img src="images/rules-diagram.svg" alt="Rules Diagram" class="img-fluid">
+        </div>
+      </div>
+
+      <!-- Center Column: Scoreboard, Chessboard Area, and Choice Buttons -->
+      <div class="col-12 col-lg-5 d-flex flex-column align-items-center">
+
+        <!-- Top Scoreboard Bar -->
+        <section class="row g-2 text-center mb-2 w-100 center-col-width">
+          <div class="col-4">
+            <div class="score-box score-win">
+              <p class="score-label">You</p>
+              <p class="score-number" id="playerScore">0</p>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="score-box score-tie">
+              <p class="score-label">Ties</p>
+              <p class="score-number" id="tieScore">0</p>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="score-box score-loss">
+              <p class="score-label">Computer</p>
+              <p class="score-number" id="computerScore">0</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Center Chessboard / Arena Placeholder -->
+        <section class="arena-board mb-2 w-100 d-flex justify-content-center">
+          <div class="chess-board-area ratio ratio-1x1 mx-auto" id="chessBoardArea">
+            <div class="d-flex flex-column justify-content-center align-items-center text-center h-100 w-100 p-3">
+
+              <!-- Hidden anchor so JS line 8 doesn't error -->
+              <span class="d-none" id="greeting"></span>
+
+              <!-- Only greeting in the white space above VS -->
+              <p class="board-greeting mb-2" id="playerLabel">Welcome, Player!</p>
+
+              <div class="row align-items-center justify-content-center text-center g-2 w-100 m-0">
+                <div class="col-5">
+                  <div class="choice-card">
+                    <h2 class="h6 mb-1">Player</h2>
+                    <img id="playerImg" src="images/mystery.svg" alt="Player choice" class="img-fluid">
+                  </div>
+                </div>
+                <div class="col-2">
+                  <p class="vs">VS</p>
+                </div>
+                <div class="col-5">
+                  <div class="choice-card">
+                    <h2 class="h6 mb-1">Computer</h2>
+                    <img id="computerImg" src="images/mystery.svg" alt="Computer choice" class="img-fluid">
+                  </div>
+                </div>
+              </div>
+
+              <p class="round-result text-center mt-2 mb-0" id="roundResult">Pick rock, paper or scissors to start.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom 3 Choice Cards/Buttons -->
+        <section class="row justify-content-center g-2 text-center w-100 center-col-width" id="choiceButtons">
+          <div class="col-4">
+            <button class="btn btn-choice btn-rock w-100" id="rockBtn" onclick="playRound('Rock')">Rock</button>
+          </div>
+          <div class="col-4">
+            <button class="btn btn-choice btn-paper w-100" id="paperBtn" onclick="playRound('Paper')">Paper</button>
+          </div>
+          <div class="col-4">
+            <button class="btn btn-choice btn-scissors w-100" id="scissorsBtn" onclick="playRound('Scissors')">Scissors</button>
+          </div>
+        </section>
+
+        <!-- Win Banner -->
+        <section class="win-banner text-center d-none mt-2 w-100 center-col-width" id="winBanner">
+          <h2 class="h5 mb-1" id="winMessage">Series over!</h2>
+          <button class="btn btn-reset" id="resetBtn">Play Again</button>
+        </section>
+
+      </div>
+
+      <!-- Right Column: Game / Move Log -->
+      <div class="col-12 col-lg-3">
+        <aside class="move-log-panel">
+          <h3 class="move-log-title">game/move log</h3>
+          <ul class="list-group list-group-flush" id="moveLog">
+          </ul>
+        </aside>
+      </div>
+
     </div>
-  </header>
-
-  <main class="container my-4">
-
-    <section class="row justify-content-center text-center mb-4">
-      <div class="col-6 col-md-3">
-        <div class="score-box">
-          <p class="score-label">You</p>
-          <p class="score-number" id="playerScore">0</p>
-        </div>
-      </div>
-      <div class="col-6 col-md-3">
-        <div class="score-box">
-          <p class="score-label">Computer</p>
-          <p class="score-number" id="computerScore">0</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="row align-items-center text-center g-3">
-      <div class="col-12 col-md-5">
-        <div class="choice-card">
-          <h2 class="h5" id="playerLabel">Player</h2>
-          <img id="playerImg" src="images/mystery.svg" alt="Player choice">
-        </div>
-      </div>
-      <div class="col-12 col-md-2">
-        <p class="vs">VS</p>
-      </div>
-      <div class="col-12 col-md-5">
-        <div class="choice-card">
-          <h2 class="h5">Computer</h2>
-          <img id="computerImg" src="images/mystery.svg" alt="Computer choice">
-        </div>
-      </div>
-    </section>
-
-    <p class="round-result text-center my-4" id="roundResult">Pick rock, paper or scissors to start.</p>
-
-    <section class="row justify-content-center g-2 text-center" id="choiceButtons">
-      <div class="col-12 col-sm-4 col-md-3">
-        <button class="btn btn-choice w-100" id="rockBtn" onclick="playRound('Rock')">Rock</button>
-      </div>
-      <div class="col-12 col-sm-4 col-md-3">
-        <button class="btn btn-choice w-100" id="paperBtn" onclick="playRound('Paper')">Paper</button>
-      </div>
-      <div class="col-12 col-sm-4 col-md-3">
-        <button class="btn btn-choice w-100" id="scissorsBtn" onclick="playRound('Scissors')">Scissors</button>
-      </div>
-    </section>
-
-    <section class="win-banner text-center d-none" id="winBanner">
-      <h2 id="winMessage">Series over!</h2>
-      <button class="btn btn-reset" id="resetBtn">Play Again</button>
-    </section>
-
   </main>
 
-  <footer class="site-footer text-center">
-    <p>Monthly Website #3</p>
+  <footer class="site-footer text-center py-1">
+    <p class="mb-0">Monthly Website #3</p>
   </footer>
 
   <script src="script.js"></script>

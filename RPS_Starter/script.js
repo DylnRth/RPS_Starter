@@ -40,7 +40,7 @@ if (randomNumber === 0){
 
 //checks round winner
 let endResult = determineTheWinner(playerWins, computerWins)
-
+document.getElementById('roundResult').textContent = endResult
 if (endResult === 'You Win') {
     computerWins++
 } else if (endResult === 'Computer Win') {
@@ -48,4 +48,4 @@ if (endResult === 'You Win') {
 }
 
 document.getElementById('playerScore').textContent = playerWins
-document.getElementById('').textContent = playerWins
+document.getElementById('computerScore').textContent = playerWins
