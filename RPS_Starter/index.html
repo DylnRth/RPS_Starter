@@ -51,18 +51,15 @@
           </div>
         </section>
 
-        <!-- Center Chessboard / Arena -->
+        <!-- Center Chessboard / Arena Placeholder -->
         <section class="arena-board mb-2 w-100 d-flex justify-content-center">
           <div class="chess-board-area ratio ratio-1x1 mx-auto" id="chessBoardArea">
+            <div class="d-flex flex-column justify-content-center align-items-center text-center h-100 w-100 p-3">
 
-            <!-- Chessboard Background Image -->
-            <img src="images/Green White Board.svg" alt="Chessboard" class="w-100 h-100 object-fit-contain">
-
-            <div class="d-flex flex-column justify-content-center align-items-center text-center h-100 w-100 p-3 z-1">
-
-              <!-- Hidden anchor so JS line 8 doesn't error -->
+              <!-- Hidden anchor so JS doesn't error -->
               <span class="d-none" id="greeting"></span>
 
+              <!-- Only greeting in the white space above VS -->
               <p class="board-greeting mb-2" id="playerLabel">Welcome, Player!</p>
 
               <div class="row align-items-center justify-content-center text-center g-2 w-100 m-0">
@@ -77,7 +74,7 @@
                 </div>
                 <div class="col-5">
                   <div class="choice-card">
-                    <h2 class="h6 mb-1">Stockfish</h2>
+                    <h2 class="h6 mb-1">Computer</h2>
                     <img id="computerImg" src="images/mystery.svg" alt="Computer choice" class="img-fluid">
                   </div>
                 </div>
@@ -91,13 +88,22 @@
         <!-- Bottom 3 Choice Cards/Buttons -->
         <section class="row justify-content-center g-2 text-center w-100 center-col-width" id="choiceButtons">
           <div class="col-4">
-            <button class="btn btn-choice btn-rock w-100" id="rockBtn" onclick="playRound('Rock')"><img src="images/LightRook.svg" alt="">ock</button>
+            <button class="btn btn-choice btn-rock w-100" id="rockBtn" onclick="playRound('Rock')">
+              <img src="images/LightRook.svg" alt="Rock" class="choice-btn-img">
+              <span>Rook</span>
+            </button>
           </div>
           <div class="col-4">
-            <button class="btn btn-choice btn-paper w-100" id="paperBtn" onclick="playRound('Paper')">Paper</button>
+            <button class="btn btn-choice btn-paper w-100" id="paperBtn" onclick="playRound('Paper')">
+              <img src="images/LightKnight.svg" alt="Paper" class="choice-btn-img">
+              <span>Knight</span>
+            </button>
           </div>
           <div class="col-4">
-            <button class="btn btn-choice btn-scissors w-100" id="scissorsBtn" onclick="playRound('Scissors')">Scissors</button>
+            <button class="btn btn-choice btn-scissors w-100" id="scissorsBtn" onclick="playRound('Scissors')">
+              <img src="images/LightBishop.svg" alt="Scissors" class="choice-btn-img">
+              <span>Bishop</span>
+            </button>
           </div>
         </section>
 
